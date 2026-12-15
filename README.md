@@ -30,6 +30,7 @@ and release verification.
 
 This is an independent, unofficial Wazuh packaging project.
 
+[Validation report](TESTING.md) |
 [Roadmap](ROADMAP.md) |
 [Contributing](CONTRIBUTING.md) |
 [Report compatibility](https://github.com/vitalitical/wazuh-offline-agent/issues) |
