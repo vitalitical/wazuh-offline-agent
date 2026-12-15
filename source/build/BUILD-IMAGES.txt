@@ -1,0 +1,2 @@
+["wazuh-hybrid-audit:4.14.11"] sha256:98623d63cad10836afb60b80bd6cbea12173bf9ea17b8cd1991bfef1e33f67aa linux/amd64
+["wazuh-hybrid-rpm-packager:4.14.11"] sha256:130a5e3a09db768ca9aafec3f17f2affc61d5c0c5f52d3067bd75e1d8e744008 linux/amd64
