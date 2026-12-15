@@ -1,0 +1,13 @@
+release/
+*.deb
+*.rpm
+*.log
+*.key
+*.pem
+*.p12
+.env
+.env.*
+client.keys
+authd.pass
+__pycache__/
+.DS_Store
