@@ -22,23 +22,36 @@ Ready-to-install Wazuh agent packages for isolated Linux environments.
 
 ---
 
+## Project status
+
+The repository is open for technical review and community feedback.
+Binary downloads are temporarily pending source distribution
+and release verification.
+
+This is an independent, unofficial Wazuh packaging project.
+
+[Roadmap](ROADMAP.md) |
+[Contributing](CONTRIBUTING.md) |
+[Report compatibility](https://github.com/vitalitical/wazuh-offline-agent/issues) |
+[Discussions](https://github.com/vitalitical/wazuh-offline-agent/discussions)
+
 ## Downloads
 
 Select your Linux distribution and download the corresponding package.
 
 | Distribution | Architecture | Format | Package | Tested |
 |:---|:---:|:---:|:---:|:---:|
-| Ubuntu 16.04 | amd64 | DEB | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-ubuntu-16.04-amd64.deb) | PASS |
-| Ubuntu 18.04 | amd64 | DEB | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-ubuntu-18.04-amd64.deb) | PASS |
-| Ubuntu 20.04 | amd64 | DEB | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-ubuntu-20.04-amd64.deb) | PASS |
-| Ubuntu 22.04 | amd64 | DEB | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-ubuntu-22.04-amd64.deb) | PASS |
-| Ubuntu 24.04 | amd64 | DEB | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-ubuntu-24.04-amd64.deb) | PASS |
-| Ubuntu 26.04 | amd64 | DEB | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-ubuntu-26.04-amd64.deb) | PASS |
-| CentOS 7 | x86_64 | RPM | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-centos-7-x86_64.rpm) | PASS |
-| AlmaLinux 8 | x86_64 | RPM | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-almalinux-8-x86_64.rpm) | PASS |
-| AlmaLinux 9 | x86_64 | RPM | [Download](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | PASS |
+| Ubuntu 16.04 | amd64 | DEB | `wazuh-agent-4.14.11-ubuntu-16.04-amd64.deb` | PASS |
+| Ubuntu 18.04 | amd64 | DEB | `wazuh-agent-4.14.11-ubuntu-18.04-amd64.deb` | PASS |
+| Ubuntu 20.04 | amd64 | DEB | `wazuh-agent-4.14.11-ubuntu-20.04-amd64.deb` | PASS |
+| Ubuntu 22.04 | amd64 | DEB | `wazuh-agent-4.14.11-ubuntu-22.04-amd64.deb` | PASS |
+| Ubuntu 24.04 | amd64 | DEB | `wazuh-agent-4.14.11-ubuntu-24.04-amd64.deb` | PASS |
+| Ubuntu 26.04 | amd64 | DEB | `wazuh-agent-4.14.11-ubuntu-26.04-amd64.deb` | PASS |
+| CentOS 7 | x86_64 | RPM | `wazuh-agent-4.14.11-centos-7-x86_64.rpm` | PASS |
+| AlmaLinux 8 | x86_64 | RPM | `wazuh-agent-4.14.11-almalinux-8-x86_64.rpm` | PASS |
+| AlmaLinux 9 | x86_64 | RPM | `wazuh-agent-4.14.11-almalinux-9-x86_64.rpm` | PASS |
 
-[Download SHA256 checksums](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/SHA256SUMS)
+`SHA256SUMS`
 
 ## Extended compatibility
 
@@ -50,14 +63,14 @@ is expected but has not yet been independently validated.
 
 | Distribution | Target | Minimum glibc | Package | Status |
 |:---|:---:|:---:|:---:|:---:|
-| RHEL 7 | EL7 | 2.17 | [Download RPM](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-centos-7-x86_64.rpm) | Expected |
-| Oracle Linux 7 | EL7 | 2.17 | [Download RPM](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-centos-7-x86_64.rpm) | Expected |
-| RHEL 8 | EL8 | 2.28 | [Download RPM](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-almalinux-8-x86_64.rpm) | Expected |
-| Rocky Linux 8 | EL8 | 2.28 | [Download RPM](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-almalinux-8-x86_64.rpm) | Expected |
-| Oracle Linux 8 | EL8 | 2.28 | [Download RPM](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-almalinux-8-x86_64.rpm) | Expected |
-| RHEL 9 | EL9 | 2.34 | [Download RPM](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | Expected |
-| Rocky Linux 9 | EL9 | 2.34 | [Download RPM](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | Expected |
-| Oracle Linux 9 | EL9 | 2.34 | [Download RPM](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.1/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | Expected |
+| RHEL 7 | EL7 | 2.17 | `wazuh-agent-4.14.11-centos-7-x86_64.rpm` | Expected |
+| Oracle Linux 7 | EL7 | 2.17 | `wazuh-agent-4.14.11-centos-7-x86_64.rpm` | Expected |
+| RHEL 8 | EL8 | 2.28 | `wazuh-agent-4.14.11-almalinux-8-x86_64.rpm` | Expected |
+| Rocky Linux 8 | EL8 | 2.28 | `wazuh-agent-4.14.11-almalinux-8-x86_64.rpm` | Expected |
+| Oracle Linux 8 | EL8 | 2.28 | `wazuh-agent-4.14.11-almalinux-8-x86_64.rpm` | Expected |
+| RHEL 9 | EL9 | 2.34 | `wazuh-agent-4.14.11-almalinux-9-x86_64.rpm` | Expected |
+| Rocky Linux 9 | EL9 | 2.34 | `wazuh-agent-4.14.11-almalinux-9-x86_64.rpm` | Expected |
+| Oracle Linux 9 | EL9 | 2.34 | `wazuh-agent-4.14.11-almalinux-9-x86_64.rpm` | Expected |
 
 ### Compatibility levels
 
