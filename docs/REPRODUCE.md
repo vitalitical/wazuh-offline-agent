@@ -20,6 +20,12 @@ The project produces two files. `agents.bin` contains five DEBs and three RPMs. 
 4. **Test a real enrollment and removal.** An enrolled RPM installation could leave a copy of the agent key. The purge routine compares the saved key with the pre-removal digest before deleting that backup. The tests also check for remaining processes, accounts and agent paths.
 5. **Give operators one interface.** The kit builder reads an ordered manifest and embeds the lookup table in Bash. The host uses dpkg or rpm. No compiler, Python interpreter, Docker daemon or repository access is required on the endpoint.
 
+## Upstream build reference
+
+The original packaging notes record Wazuh 4.14.11 at commit `8305693956b88042917970c8d22b1277d41865cf`, dependency set `56` and GCC 9.4.0. These identify the upstream build context. Both paths below reuse compiled Wazuh executables.
+
+Use the [recorded container IDs](../source/build/BUILD-IMAGES.txt) and [input checksums](../source/build/INPUT-SHA256SUMS) to compare build environments. The [release checksums](../SHA256SUMS) identify the distributed files.
+
 ## Setup
 
 Run the build commands in **one Bash session on a workstation**. They work from a fresh checkout and use paths relative to it. The original workstation used macOS on Apple Silicon, Docker Desktop and Linux amd64 containers. On Linux, make sure `shasum` is available for the synthetic tests. Keep the work directory on a filesystem shared with Docker.
@@ -417,7 +423,7 @@ for el in 7 8 9 10; do
 done
 ```
 
-The test harness uses `--pull never`, `--platform linux/amd64` and `--init`. The init process reaps child processes on shutdown. Image tags move. Compare logged IDs with [the release evidence](evidence.json). To use an existing local tag, override the matching variable, for example `export RHEL9_IMAGE=lab/ubi9:verified`. The other variables follow the same pattern, such as `UBUNTU24_IMAGE`.
+The test harness uses `--pull never`, `--platform linux/amd64` and `--init`. The init process reaps child processes on shutdown. Image tags move. Compare logged IDs with [the release evidence](history/hybrid-2-evidence.json). To use an existing local tag, override the matching variable, for example `export RHEL9_IMAGE=lab/ubi9:verified`. The other variables follow the same pattern, such as `UBUNTU24_IMAGE`.
 
 ### C2. Prepare the manager
 

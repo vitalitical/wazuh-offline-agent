@@ -15,4 +15,4 @@
 - [ ] Signed checksums, SBOM and automated regression testing
 - [ ] Evaluate additional distributions, ARM64 and later Wazuh versions
 
-Earlier package experiments included Ubuntu 26.04, CentOS and AlmaLinux. This kit's [selection table](README.md#individual-packages) defines the current scope.
+Earlier package experiments included Ubuntu 26.04, CentOS and AlmaLinux. This kit's [selection table](../README.md#individual-packages) defines the current scope.

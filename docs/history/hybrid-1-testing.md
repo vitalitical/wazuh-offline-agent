@@ -1,4 +1,6 @@
-# Validation Report
+# Earlier package validation · hybrid.1
+
+> Historical report. The platform list and release status below describe the earlier package tests. See [current compatibility](../VALIDATION.md) for the two-file installer.
 
 ## Test environment
 

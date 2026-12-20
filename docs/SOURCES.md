@@ -2,7 +2,7 @@
 
 **[Reproduce the offline kit from scratch](REPRODUCE.md)** — build environment, exact commands, inputs and validation.
 
-The [kit](../source/kit/) contains the installer template, builder, package lock and test harness for this release. See the [packaging notes](../source/BUILD.md), [input hashes](../source/build/INPUT-SHA256SUMS), [license](../source/LICENSE.wazuh) and [third-party notices](../THIRD-PARTY-NOTICES.md).
+The [kit](../source/kit/) contains the installer template, builder, package lock and test harness for this release. See the [packaging decisions](ARCHITECTURE.md), [input hashes](../source/build/INPUT-SHA256SUMS), [license](../source/LICENSE.wazuh) and [third-party notices](../THIRD-PARTY-NOTICES.md).
 
 ## Rebuild the two-file kit
 

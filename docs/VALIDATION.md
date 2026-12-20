@@ -19,4 +19,10 @@ Wazuh Agent 4.14.11 for Linux x86_64 was tested in containers with the following
 
 UBI tests exercise the RHEL userland inside a container. Native boot, systemd, SELinux enforcing, eBPF Whodata, SCA, upgrades and ARM64 are outside this validation. Check the [baseline requirements](ARCHITECTURE.md) for minimal images.
 
-[Download packages](../README.md#individual-packages) · [Machine-readable test records](evidence.json)
+[Download packages](../README.md#individual-packages) · [Machine-readable test records](history/hybrid-2-evidence.json)
+
+## Test records
+
+Each record includes the SHA-256 of its test runner. The [archived runner](https://github.com/vitalitical/wazuh-offline-agent/blob/v4.14.11-hybrid.2/source/kit/matrix_initial.py) and [current runner](../source/kit/matrix.py) correspond to the two entries in the evidence file. Use the current runner for new tests.
+
+The [earlier package report](history/hybrid-1-testing.md) covers a different set of distributions.

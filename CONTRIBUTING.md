@@ -2,6 +2,12 @@
 
 Contributions and independent compatibility reports are welcome.
 
+## Getting started
+
+- [Build the kit](docs/REPRODUCE.md) and review the [packaging decisions](docs/ARCHITECTURE.md).
+- Run `python3 source/kit/selftest.py` from the repository root for synthetic checks without Docker or a live manager.
+- Check [tested platforms](docs/VALIDATION.md), the [roadmap](docs/ROADMAP.md) and the [changelog](CHANGELOG.md) before proposing a change.
+
 ## Areas of interest
 
 - Linux distribution compatibility
