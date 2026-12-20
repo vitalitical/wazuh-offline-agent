@@ -1,72 +1,118 @@
+<div align="center">
+
 # Wazuh Offline Agent
 
-**Wazuh Agent 4.14.11 · Linux x86_64 · Ubuntu 16.04–24.04 LTS and RHEL 7–10**
+![Wazuh 4.14.11](https://img.shields.io/badge/Wazuh-4.14.11-005571?style=flat-square)
+![Linux x86_64](https://img.shields.io/badge/Linux-x86__64-334155?style=flat-square)
+![Offline installation](https://img.shields.io/badge/Offline-installation-198754?style=flat-square)
 
-Install on an isolated endpoint with one command. The installer selects a local DEB or RPM. It uses the system package manager without fetching dependencies, adding repositories or replacing global libraries.
+**Install Wazuh Agent without internet access on the target machine.**
 
-[**Download install.sh**](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/install.sh) · [**Download agents.bin**](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/agents.bin) · [SHA256SUMS](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/SHA256SUMS) · [Release](https://github.com/vitalitical/wazuh-offline-agent/releases/tag/v4.14.11-hybrid.2)
+Ubuntu 16.04, 18.04, 20.04, 22.04, 24.04 LTS · RHEL 7, 8, 9, 10
 
-> Independent community build. Tested in Ubuntu and Red Hat Universal Base Image (UBI) containers. Check the [validation scope](docs/VALIDATION.md) before deploying on native hosts.
+[Quick install](#quick-install) · [Individual packages](#individual-packages) · [Uninstall](#uninstall)
 
-## Quick start
+</div>
 
-1. Download **both files** above on a connected machine. Transfer them together to a trusted directory on the endpoint. Keep the filenames unchanged.
-2. Verify both files against the [checksums](SHA256SUMS) obtained through a trusted channel. On Linux, if you copied the manifest too, run the following in that directory.
+## Quick install
 
-```bash
-awk '$2=="install.sh" || $2=="agents.bin"' SHA256SUMS | sha256sum -c -
-bash ./install.sh --verify
-```
+**1. Download both files** and copy them into the same folder on the Linux machine.
 
-3. Confirm both filenames show `OK` and the installer reports `INTEGRITY: PASS`. Replace the example address with your **internal Wazuh manager** and run the same command on every supported target.
+[**Download install.sh**][script] &nbsp; + &nbsp; [**Download agents.bin**][bundle] (99 MB) · [SHA256 checksums][sums]
+
+**2. Install the agent.** Open that folder in a terminal. Replace `192.0.2.10` with your Wazuh manager’s IP address or hostname.
 
 ```bash
 sudo bash ./install.sh 192.0.2.10
 ```
 
-The target needs Bash, standard core utilities, dpkg or rpm, [baseline packages](docs/ARCHITECTURE.md) and a clean installation path. Allow space for the kit, two temporary copies of one package in `/tmp` and the installed agent. Docker, Python and a compiler are unnecessary on the endpoint.
+For fresh installations only. The installer detects your OS and starts the agent. Enrollment requires access to your manager.
 
-## Confirm enrollment
-
-`START: PASS` checks five local processes. Enrollment and monitoring also require network access to the manager. This workflow assumes the manager accepts enrollment by address with its normal settings. After enrollment, check for `status='connected'` and confirm the agent is Active on the manager.
+**3. Check the connection.** After enrollment, expect `status='connected'`.
 
 ```bash
-sudo /var/ossec/bin/wazuh-control status
 sudo grep '^status=' /var/ossec/var/run/wazuh-agentd.state
 ```
 
-## Packages by platform
+## Individual packages
 
-The two-file kit already contains every package below. The individual files are for manual deployment or inspection. An RPM filename indicates its packaging origin. The installer routes by the endpoint's OS ID and version.
+**Skip this section if you downloaded both files above.** For a manual installation, download just the package for your system.
 
-| Target | Container tested | Individual package | Offline | Manager |
-|---|---|---|---|---|
-| Ubuntu 16.04 | Ubuntu 16.04 | [DEB · Ubuntu 16.04](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-16.04-amd64.deb) | PASS | PASS |
-| Ubuntu 18.04 | Ubuntu 18.04 | [DEB · Ubuntu 18.04](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-18.04-amd64.deb) | PASS | PASS |
-| Ubuntu 20.04 | Ubuntu 20.04 | [DEB · Ubuntu 20.04](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-20.04-amd64.deb) | PASS | PASS |
-| Ubuntu 22.04 | Ubuntu 22.04 | [DEB · Ubuntu 22.04](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-22.04-amd64.deb) | PASS | PASS |
-| Ubuntu 24.04 | Ubuntu 24.04 | [DEB · Ubuntu 24.04](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-24.04-amd64.deb) | PASS | PASS |
-| RHEL 7 | UBI 7.9 | [RPM · EL7](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-centos-7-x86_64.rpm) | PASS | PASS |
-| RHEL 8 | UBI 8.10 | [RPM · EL8](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-8-x86_64.rpm) | PASS | PASS |
-| RHEL 9 | UBI 9.9 | [RPM · EL9](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | PASS | PASS |
-| RHEL 10 | UBI 10.3 | [RPM · EL9](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | PASS | PASS |
+| Linux distribution | Download |
+|:---|:---|
+| Ubuntu 16.04 LTS | [Download DEB][u16] |
+| Ubuntu 18.04 LTS | [Download DEB][u18] |
+| Ubuntu 20.04 LTS | [Download DEB][u20] |
+| Ubuntu 22.04 LTS | [Download DEB][u22] |
+| Ubuntu 24.04 LTS | [Download DEB][u24] |
+| RHEL 7 | [Download RPM][el7] |
+| RHEL 8 | [Download RPM][el8] |
+| RHEL 9 | [Download RPM][el9] |
+| RHEL 10 | [Download RPM][el9] |
 
-Only the listed Ubuntu releases and RHEL IDs are selected automatically. RHEL 10 uses the EL9 RPM. Other distribution IDs, including AlmaLinux and CentOS, are outside this installer's selection table. A package working in UBI does not establish native RHEL certification or support for every minor release. Consider the security lifecycle of legacy operating systems.
+RHEL 7 uses the CentOS 7 file. RHEL 8 uses the AlmaLinux 8 file. RHEL 9 and 10 share the AlmaLinux 9 file.
 
-## Clean removal and reinstallation
+<details>
+<summary><strong>How to install a single DEB or RPM</strong></summary>
 
-**Back up configuration and enrollment data first.** Purge stops the local agent, removes its package and configuration, and can delete the saved enrollment key. Keep both kit files together. Use the matching version.
+Replace the example address and filename. Run only the command for your distribution.
+
+**Ubuntu**
+
+```bash
+sudo WAZUH_MANAGER=192.0.2.10 dpkg -i ./PACKAGE.deb
+```
+
+**RHEL**
+
+```bash
+sudo WAZUH_MANAGER=192.0.2.10 rpm -ivh ./PACKAGE.rpm
+```
+
+On a systemd host, start the service and enable it at boot.
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now wazuh-agent
+```
+
+</details>
+
+<details>
+<summary><strong>Verify downloads</strong></summary>
+
+Compare the output below with a trusted copy of [SHA256SUMS][sums] before running the installer. For an individual package, use its filename instead.
+
+```bash
+sha256sum install.sh agents.bin
+```
+
+Modified packages do not carry the original Wazuh signature.
+
+</details>
+
+## Uninstall
+
+Back up your configuration and enrollment key. From the folder containing the matching `install.sh` and `agents.bin`, run the command below to remove the agent and its local configuration. The manager keeps its agent record.
 
 ```bash
 sudo bash ./install.sh --purge
 ```
 
-The manager record is separate. Resolve any old registration or name conflict on the manager before repeating the installation command. The lab created fresh identities for each cycle. The installer refuses existing installations and does not perform upgrades.
+---
 
-## Trust and project information
+Tested in Ubuntu and Red Hat UBI containers with standard system tools and libraries. No extra system packages were installed on those images. [Requirements](docs/ARCHITECTURE.md) · [Compatibility](docs/VALIDATION.md) · [Sources](docs/SOURCES.md) · [Security](SECURITY.md)
 
-Modified packages lack the original upstream signature. Checksums detect changes relative to the manifest. Authenticate your copy of the installer and manifest independently before running code as root.
+Independent community project. Unaffiliated with [Wazuh](https://github.com/wazuh/wazuh).
 
-[How we reduced dependencies](docs/ARCHITECTURE.md) · [Test results](docs/VALIDATION.md) · [Sources and build](docs/SOURCES.md) · [Third-party notices](THIRD-PARTY-NOTICES.md) · [Security](SECURITY.md) · [Report compatibility](https://github.com/vitalitical/wazuh-offline-agent/issues/new/choose)
-
-Wazuh is developed by [Wazuh](https://github.com/wazuh/wazuh). This project is independent and has no endorsement from Wazuh, Inc. or Red Hat.
+[script]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/install.sh
+[bundle]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/agents.bin
+[sums]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/SHA256SUMS
+[u16]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-16.04-amd64.deb
+[u18]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-18.04-amd64.deb
+[u20]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-20.04-amd64.deb
+[u22]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-22.04-amd64.deb
+[u24]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-ubuntu-24.04-amd64.deb
+[el7]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-centos-7-x86_64.rpm
+[el8]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-8-x86_64.rpm
+[el9]: https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm

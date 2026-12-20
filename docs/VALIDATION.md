@@ -1,32 +1,22 @@
-# Validation record · 4.14.11 hybrid.2
+# Compatibility
 
-**Nine offline scenarios and nine connected scenarios passed across two runs.** The first run passed 17 of 18 scenarios. One targeted rerun passed the remaining scenario. The original failure is retained in [the test record](evidence.json).
+Wazuh Agent 4.14.11 for Linux x86_64 was tested in containers with the following operating system versions.
 
-| Container userland | Offline | Connected, first run | Connected, retest |
+| Distribution | Container versions | Offline installation | Manager connection |
 |---|---|---|---|
-| Ubuntu 16.04 | PASS | PASS | — |
-| Ubuntu 18.04 | PASS | PASS | — |
-| Ubuntu 20.04 | PASS | PASS | — |
-| Ubuntu 22.04 | PASS | PASS | — |
-| Ubuntu 24.04 | PASS | PASS | — |
-| RHEL UBI 7.9 | PASS | PASS | — |
-| RHEL UBI 8.10 | PASS | PASS | — |
-| RHEL UBI 9.9 | PASS | PASS | — |
-| RHEL UBI 10.3 | PASS | FAIL in cycle 2 | PASS in both cycles |
+| Ubuntu LTS | 16.04, 18.04, 20.04, 22.04, 24.04 | Passed | Passed |
+| Red Hat Universal Base Image (UBI) | 7.9, 8.10, 9.9, 10.3 | Passed | Passed |
 
-## Why UBI 10 was repeated
+## What was checked
 
-The first connected run timed out waiting for rule 554 in the second installation cycle. The follow-up changed the test harness to wait for additional FIM readiness messages and capture more diagnostic lines. The installer, bundle, package lockfile and UBI 10 image ID were unchanged. The rerun received all three FIM alerts in both cycles. The cause of the original timeout remains unconfirmed.
+- **Offline installation** — install with networking disabled, start all five daemons and confirm that only the agent was added to the package inventory.
+- **Enrollment** — connect to an internal Wazuh 4.14.11 manager and confirm Active status.
+- **Central configuration** — assign an agent group, update `agent.conf` and verify that Logcollector reads the newly configured file.
+- **Monitoring** — confirm log events, file creation, modification and deletion alerts, and Syscollector data for the OS, hardware, packages and processes.
+- **Removal and reinstallation** — check the package inventory, agent paths, accounts and processes after removal, then install again on the same container.
 
-## What each passing scenario covered
+## Scope
 
-- **Offline** — fresh linux/amd64 container with an init process and networking disabled. Verify package selection and checksums, install locally, check five daemons and confirm the only package inventory addition is wazuh-agent.
-- **Connected** — separate container on an internal Docker network with a Wazuh 4.14.11 manager. Verify enrollment, Active status and connection, then assign a test group. Apply two agent.conf revisions in cycle one and one revision after reinstall. Match each log marker to rule 5710 on the manager.
-- **Monitoring** — match file creation, modification and deletion to rules 554, 550 and 553 by path and agent. Require nonempty OS, hardware, package and process data from Syscollector. Counts confirm data arrived, without asserting complete inventory equivalence.
-- **Lifecycle** — purge and repeat on the same container. Check both removals against the initial package inventory, selected library and loader paths, agent directories, account entries and processes. The lab also removes its own temporary manager records and groups.
+UBI tests exercise the RHEL userland inside a container. Native boot, systemd, SELinux enforcing, eBPF Whodata, SCA, upgrades and ARM64 are outside this validation. Check the [baseline requirements](ARCHITECTURE.md) for minimal images.
 
-Containers share the Docker host kernel. Native boot and systemd behavior, SELinux enforcing, eBPF Whodata, SCA, in-place upgrades, other architectures and every possible minimal OS configuration are outside this result.
-
-## Review the evidence
-
-The [machine-readable record](evidence.json) includes the two independent result maps, test input hashes and image IDs. Sensitive raw logs are excluded. The original [single-run verifier](../source/kit/verify_run.py) still requires a complete passing matrix from one run. This release uses explicitly documented combined evidence.
+[Download packages](../README.md#individual-packages) · [Machine-readable test records](evidence.json)

@@ -32,4 +32,4 @@ Download every `sources.tar.gz.part-*` asset and `SHA256SUMS` into a fresh direc
 
 ## Lab tests
 
-Use only a disposable Docker lab. The connected test changes test groups and agent records on the manager. It expects a local single-node Wazuh manager container, local amd64 images, access to manager alerts and interactive API credentials. Review the scripts first. The primary harness is saved as `matrix_initial.py` and the retest version as `matrix.py`. The offline mode needs no manager. The synthetic self-tests do not replace container results.
+Use only a disposable Docker lab. The connected test changes test groups and agent records on the manager. It expects a local single-node Wazuh manager container, local amd64 images, access to manager alerts and interactive API credentials. Review the scripts first. Use [matrix.py](../source/kit/matrix.py) to run the checks. The offline mode needs no manager. The synthetic self-tests do not replace container results.

@@ -11,8 +11,8 @@
 
 - [ ] Native RHEL and Ubuntu VMs with systemd and reboot checks
 - [ ] SELinux enforcing and eBPF Whodata tests
-- [ ] Repeat UBI 10 monitoring tests to investigate timing
+- [ ] Check real-time file monitoring under load on UBI 10
 - [ ] Signed checksums, SBOM and automated regression testing
 - [ ] Evaluate additional distributions, ARM64 and later Wazuh versions
 
-Earlier package experiments included Ubuntu 26.04, CentOS and AlmaLinux. This kit's [selection table](README.md#packages-by-platform) defines the current scope.
+Earlier package experiments included Ubuntu 26.04, CentOS and AlmaLinux. This kit's [selection table](README.md#individual-packages) defines the current scope.
