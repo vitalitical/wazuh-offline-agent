@@ -6,6 +6,8 @@
 ![Linux x86_64](https://img.shields.io/badge/Linux-x86__64-374151?style=flat-square)
 ![Offline install](https://img.shields.io/badge/Installation-Offline-16794A?style=flat-square)
 
+Install **Wazuh Agent** on air-gapped Ubuntu and RHEL servers without internet access or a local package mirror. One command detects your Linux version, selects the bundled DEB or RPM, and starts the agent. Monitoring requires a connection to your Wazuh manager.
+
 **Ubuntu LTS** 16.04 · 18.04 · 20.04 · 22.04 · 24.04 &nbsp;&nbsp; **RHEL** 7 · 8 · 9 · 10
 
 [Installer](#1-download-both-files) &nbsp; · &nbsp; [Individual packages](#individual-packages) &nbsp; · &nbsp; [Uninstall](#uninstall)
