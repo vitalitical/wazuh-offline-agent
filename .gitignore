@@ -11,3 +11,5 @@ client.keys
 authd.pass
 __pycache__/
 .DS_Store
+/source/kit/dist/
+/source/kit/logs/

@@ -1,46 +1,18 @@
-# Project Roadmap
+# Roadmap
 
-## Phase 1 — Initial release
+## Delivered in hybrid.2
 
-- [x] Ubuntu 16.04, 18.04, 20.04, 22.04, 24.04, 26.04
-- [x] CentOS 7
-- [x] AlmaLinux 8 and 9
-- [x] Offline installation testing
-- [x] Manager connectivity
-- [x] Logcollector and FIM validation
-- [x] Syscollector validation
-- [x] Reinstallation testing
-- [ ] Complete corresponding source distribution
-- [ ] Signed release checksums
-- [ ] Public binary release
+- [x] Offline two-file deployment for Ubuntu 16.04 through 24.04 LTS and RHEL 7–10 IDs on x86_64
+- [x] Ubuntu and Red Hat UBI container validation with a live manager
+- [x] Central configuration changes, Logcollector, FIM and Syscollector
+- [x] Clean purge and reinstallation checks
 
-## Phase 2 — Enterprise Linux coverage
+## Next validation work
 
-- [ ] RHEL 7, 8 and 9
-- [ ] Rocky Linux 8 and 9
-- [ ] Oracle Linux 7, 8 and 9
-- [ ] Native systemd validation
-- [ ] SELinux enforcing validation
-- [ ] Native eBPF validation
+- [ ] Native RHEL and Ubuntu VMs with systemd and reboot checks
+- [ ] SELinux enforcing and eBPF Whodata tests
+- [ ] Repeat UBI 10 monitoring tests to investigate timing
+- [ ] Signed checksums, SBOM and automated regression testing
+- [ ] Evaluate additional distributions, ARM64 and later Wazuh versions
 
-## Phase 3 — Additional platforms
-
-- [ ] Debian 11, 12 and 13
-- [ ] ARM64
-- [ ] Amazon Linux
-- [ ] Ubuntu derivatives
-
-## Phase 4 — Automation
-
-- [ ] Automated packaging pipeline
-- [ ] GitHub Actions compatibility matrix
-- [ ] Automated upstream release detection
-- [ ] Software Bill of Materials (SBOM)
-- [ ] Automated integrity verification
-
-## Phase 5 — Upstream collaboration
-
-- [ ] Feedback from Wazuh maintainers
-- [ ] Community compatibility reports
-- [ ] Upstream packaging contributions
-- [ ] Evaluation of Wazuh 5.x compatibility
+Earlier package experiments included Ubuntu 26.04, CentOS and AlmaLinux. This kit's [selection table](README.md#packages-by-platform) defines the current scope.

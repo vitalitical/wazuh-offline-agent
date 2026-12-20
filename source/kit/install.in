@@ -1,0 +1,146 @@
+#!/bin/bash
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+fail(){ echo "FAIL: $*" >&2; exit 1; }
+choose(){
+  local os=$1 ver=$2
+  case "$os:$ver" in
+    ubuntu:16.04|ubuntu:18.04|ubuntu:20.04|ubuntu:22.04|ubuntu:24.04) target=u${ver%%.*} ;;
+    rhel:7|rhel:7.*) target=e7 ;;
+    rhel:8|rhel:8.*) target=e8 ;;
+    rhel:9|rhel:9.*|rhel:10|rhel:10.*) target=e9 ;;
+    *) fail "Unsupported OS $os $ver" ;;
+  esac
+  case "$target" in
+#PACKAGE_TABLE
+    *) fail 'missing mapping' ;;
+  esac
+  echo "PACKAGE: $pkg"
+}
+if [[ ${1:-} == --map ]]; then choose "$2" "$3"; exit; fi
+[[ $(uname -m) == x86_64 ]] || fail 'x86_64 only'
+ID= VERSION_ID=
+if [[ -r /etc/os-release ]]; then
+  . /etc/os-release
+elif [[ -r /etc/redhat-release ]]; then
+  read -r line </etc/redhat-release
+  [[ $line =~ ^Red\ Hat\ Enterprise\ Linux.*release\ ([0-9.]+) ]] || fail 'Unknown EL'
+  ID=rhel VERSION_ID=${BASH_REMATCH[1]}
+fi
+choose "$ID" "$VERSION_ID"
+base=$(cd -- "$(dirname -- "$0")" && pwd -P)
+bundle="$base/agents.bin"
+[[ -f $bundle ]] || fail 'agents.bin missing'
+digest=$(sha256sum < "$bundle")
+[[ ${digest%% *} == @BUNDLE@ ]] || fail 'bundle SHA256'
+umask 077
+work=$(mktemp -d /tmp/wa-install.XXXXXXXX)
+trap 'rm -rf -- "$work"' EXIT
+file="$work/$pkg"
+dd if="$bundle" bs=65536 skip="$start" count="$blocks" 2>"$work/dd.log" > "$work/block"
+head -c "$size" "$work/block" > "$file"
+digest=$(sha256sum < "$file")
+[[ ${digest%% *} == "$sha" ]] || fail 'package SHA256'
+echo 'INTEGRITY: PASS'
+[[ ${1:-} != --verify ]] || exit 0
+[[ $EUID == 0 ]] || fail 'Use root'
+purge_agent(){
+  local root=/var/ossec dir key saved before='' after expected actual format
+  dir="$root/etc"
+  key="$dir/client.keys"
+  saved="$key.rpmsave"
+  [[ -d $root && ! -L $root && -d $dir && ! -L $dir ]] || fail 'Unsafe or missing agent directories'
+  [[ ! -e $saved && ! -L $saved ]] || fail 'Pre-existing client.keys.rpmsave; review manually'
+  if [[ $pkg == *.deb ]]; then
+    expected=$(dpkg-deb -f "$file" Version)
+    actual=$(dpkg-query -W -f='${Version}' wazuh-agent)
+  else
+    format='%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}'
+    expected=$(rpm -qp --qf "$format" "$file")
+    actual=$(rpm -q --qf "$format" wazuh-agent)
+  fi
+  [[ -n $expected && $expected == "$actual" ]] || fail 'Package version differs from kit'
+  umask 022
+  if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null; then
+    systemctl stop wazuh-agent.service
+  else
+    "$root/bin/wazuh-control" stop
+  fi
+  if [[ -e $key || -L $key ]]; then
+    [[ -f $key && ! -L $key ]] || fail 'Unsafe client.keys'
+    before=$(sha256sum < "$key")
+  fi
+  if [[ $pkg == *.deb ]]; then
+    DEBIAN_FRONTEND=noninteractive dpkg --purge wazuh-agent
+  else
+    rpm -e wazuh-agent
+    [[ ! -L $root && ! -L $dir ]] || fail 'Unsafe path after removal'
+    if [[ -e $saved || -L $saved ]]; then
+      [[ -n $before && -f $saved && ! -L $saved ]] || fail 'Unexpected backup; review manually'
+      after=$(sha256sum < "$saved")
+      [[ $after == "$before" ]] || fail 'Backup mismatch; review manually'
+      rm -- "$saved"
+      echo 'RPM: removed matching client.keys.rpmsave'
+    fi
+  fi
+  local -a dirs=("$root/etc" "$root")
+  if [[ $pkg == *.rpm ]]; then dirs+=(/usr/libexec/wazuh-agent); fi
+  for dir in "${dirs[@]}"; do
+    [[ ! -L $dir ]] || fail "Symlink remains: $dir"
+    if [[ -e $dir ]]; then
+      rmdir -- "$dir" || fail "Residual path: $dir"
+      echo "EMPTY DIRECTORY REMOVED: $dir"
+    fi
+  done
+  echo 'LOCAL PACKAGE PURGE: PASS'
+}
+if [[ ${1:-} == --purge ]]; then
+  [[ $# == 1 ]] || fail 'Usage: bash install.sh --purge'
+  purge_agent
+  exit 0
+fi
+[[ $# == 1 && $1 =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || fail 'Usage: bash install.sh MANAGER_IPV4_OR_DNS'
+[[ ! -e /var/ossec && ! -L /var/ossec && ! -e /etc/ossec-init.conf && ! -L /etc/ossec-init.conf ]] || fail 'Existing Wazuh files; refusing to overwrite'
+export WAZUH_MANAGER="$1" WAZUH_REGISTRATION_SERVER="$1"
+if [[ -n ${WAZUH_AGENT_NAME:-} ]]; then
+  [[ $WAZUH_AGENT_NAME =~ ^[A-Za-z0-9_.-]+$ ]] || fail 'Invalid agent name'
+  export WAZUH_AGENT_NAME
+fi
+umask 022
+if [[ $pkg == *.deb ]]; then
+  if dpkg-query -W wazuh-agent >/dev/null 2>&1; then fail 'Existing package or residual config'; fi
+  [[ $(dpkg-deb -f "$file" Package) == wazuh-agent ]] || fail 'package name'
+  requirements=$(dpkg-deb -f "$file" Depends)
+  IFS=, read -ra deps <<< "$requirements"
+  for dep in "${deps[@]}"; do
+    read -r key op ver rest <<< "${dep//[()]/}"
+    [[ -n $key && -z $rest ]] || fail "Cannot verify dependency: $dep"
+    info=$(dpkg-query -W -f='${Status} ${Version}' "$key") || fail "Missing base package $key"
+    [[ $info == "install ok installed "* || $info == "hold ok installed "* ]] || fail "Not installed: $key"
+    if [[ -n $op ]]; then dpkg --compare-versions "${info##* }" "$op" "$ver" || fail "Version: $dep"; fi
+  done
+  dpkg --no-act -i "$file"
+  DEBIAN_FRONTEND=noninteractive dpkg -i "$file"
+  [[ $(dpkg-query -W -f='${Status}' wazuh-agent) == 'install ok installed' ]] || fail 'dpkg status'
+else
+  if rpm -q wazuh-agent >/dev/null 2>&1; then fail 'Already installed'; fi
+  [[ $(rpm -qp --qf '%{NAME}-%{VERSION}' "$file") == wazuh-agent-4.14.11 ]] || fail 'package name/version'
+  rpm -i --test "$file"
+  rpm -ivh "$file"
+  rpm -q wazuh-agent
+fi
+echo 'INSTALL: PASS'
+ctl=/var/ossec/bin/wazuh-control
+if [[ -d /run/systemd/system ]] && command -v systemctl >/dev/null; then
+  systemctl daemon-reload
+  systemctl enable --now wazuh-agent.service
+  systemctl is-active --quiet wazuh-agent.service
+else
+  "$ctl" start
+fi
+status=$("$ctl" status)
+echo "$status"
+for d in execd agentd syscheckd logcollector modulesd; do
+  [[ $status == *"wazuh-$d is running"* ]] || fail "$d"
+done
+echo 'START: PASS'
