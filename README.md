@@ -49,7 +49,7 @@ The two-file kit already contains every package below. The individual files are 
 | RHEL 7 | UBI 7.9 | [RPM · EL7](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-centos-7-x86_64.rpm) | PASS | PASS |
 | RHEL 8 | UBI 8.10 | [RPM · EL8](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-8-x86_64.rpm) | PASS | PASS |
 | RHEL 9 | UBI 9.9 | [RPM · EL9](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | PASS | PASS |
-| RHEL 10 | UBI 10.3 | [RPM · EL9](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | PASS | PASS on retest |
+| RHEL 10 | UBI 10.3 | [RPM · EL9](https://github.com/vitalitical/wazuh-offline-agent/releases/download/v4.14.11-hybrid.2/wazuh-agent-4.14.11-almalinux-9-x86_64.rpm) | PASS | PASS |
 
 Only the listed Ubuntu releases and RHEL IDs are selected automatically. RHEL 10 uses the EL9 RPM. Other distribution IDs, including AlmaLinux and CentOS, are outside this installer's selection table. A package working in UBI does not establish native RHEL certification or support for every minor release. Consider the security lifecycle of legacy operating systems.
 
