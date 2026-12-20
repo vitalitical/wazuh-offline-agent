@@ -20,10 +20,10 @@ Ubuntu 16.04, 18.04, 20.04, 22.04, 24.04 LTS · RHEL 7, 8, 9, 10
 
 [**Download install.sh**][script] &nbsp; + &nbsp; [**Download agents.bin**][bundle] (99 MB) · [SHA256 checksums][sums]
 
-**2. Install the agent.** Open that folder in a terminal. Replace `192.0.2.10` with your Wazuh manager’s IP address or hostname.
+**2. Install the agent.** Open that folder in a terminal. Replace `WAZUH-SERVER-IP` with your Wazuh manager’s IP address or hostname.
 
 ```bash
-sudo bash ./install.sh 192.0.2.10
+sudo bash ./install.sh WAZUH-SERVER-IP
 ```
 
 For fresh installations only. The installer detects your OS and starts the agent. Enrollment requires access to your manager.
