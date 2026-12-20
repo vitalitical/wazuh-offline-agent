@@ -1,5 +1,7 @@
 # Build and source information
 
+**[Step-by-step build guide](../docs/REPRODUCE.md)** — assemble the published kit or repeat the DEB/RPM packaging.
+
 ## Packaging strategy
 
 Upstream-first hybrid packaging.
