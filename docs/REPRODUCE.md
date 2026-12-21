@@ -1,6 +1,6 @@
 # Building the Wazuh offline agent kit
 
-**Wazuh Agent 4.14.11 · release `v4.14.11-hybrid.2` · Linux x86_64**
+**Wazuh Agent 4.14.11 · release `v4.14.11-hybrid.3` · Linux x86_64**
 
 [Install the agent](../README.md) · [Packaging decisions](ARCHITECTURE.md) · [Validation scope](VALIDATION.md) · [Source collection](SOURCES.md)
 
@@ -48,7 +48,7 @@ Run the rest inside that shell. A failed check exits it. Record the workspace pa
 
 ```bash
 set -euo pipefail
-TAG=v4.14.11-hybrid.2
+TAG=v4.14.11-hybrid.3
 PROJECT=vitalitical/wazuh-offline-agent
 WORK=$(mktemp -d "$PWD/wa-build.XXXXXXXX")
 git clone --depth 1 --branch "$TAG" "https://github.com/$PROJECT.git" "$WORK/repo"
@@ -57,7 +57,7 @@ ROOT=$PWD
 KIT="$ROOT/source/kit"
 LOCK="$KIT/packages.lock"
 INPUTS="$ROOT/source/build/INPUT-SHA256SUMS"
-BASE="https://github.com/$PROJECT/releases/download/$TAG"
+BASE="https://github.com/$PROJECT/releases/download/v4.14.11-hybrid.2"
 printf 'Workspace: %s\n' "$WORK"
 git rev-parse HEAD
 python3 --version
@@ -90,7 +90,7 @@ bash -n "$KIT/dist/install.sh"
 
 | Output in `source/kit/dist/` | Expected SHA-256 |
 |---|---|
-| `install.sh` | `f457fff176a132072dfe22f7d415d01510353b09aef3481d019a340fa9d3e1ab` |
+| `install.sh` | `657e08b0004d3cc1f778522df745f8430e1a201c170a32636268829707cbfe1f` |
 | `agents.bin` | `abd243caf6383c70badf78859a28956bfed230cb332eb4c4f9b249327f6adec6` |
 
 **PASS** means both files report `OK`. If either differs, check the tag, input package hashes and line endings. Continue to [the lab](#c-run-the-lab) to test the kit.
@@ -405,6 +405,8 @@ bash -n "$KIT/dist/install.sh"
 ```
 
 The resulting `$WORK/local-kit/dist` contains your local build. Its manifest records what you built. The locally generated hashes do not prove equivalence to the published release. Verify functionality in the lab before distributing any local build under a separate version.
+
+The eleven additional Enterprise Linux targets share these RPMs. Their [per-image test records](history/el-compat.json) identify the tested installer.
 
 ## C. Run the lab
 

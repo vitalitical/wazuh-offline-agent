@@ -29,6 +29,12 @@ with tempfile.TemporaryDirectory() as tmp:
     for i,(o,v) in enumerate([('ubuntu',f'{v}.04') for v in range(16,26,2)]+[('rhel',f'{v}.1') for v in range(7,11)]):
         actual=run(test,'--verify',o,v)
         assert 'INTEGRITY: PASS' in actual and rows[min(i,7)][1] in actual
+    for osid, majors in [('rocky',(8,9,10)),('almalinux',(8,9,10)),('ol',(7,8,9,10)),('centos',(7,))]:
+        for major in majors:
+            for version in (str(major), f'{major}.1'):
+                assert rows[min(major,9)-2][1] in run(test,'--verify',osid,version)
+    for osid, version in [('centos','8'),('rocky','7'),('ol','11')]:
+        run(inst,'--map',osid,version,must=False)
     run(inst,'--map','rhel','6.10',must=False)
     run(inst,'--map','ubuntu','26.04',must=False)
     run(inst,'--map','debian','12',must=False)

@@ -1,0 +1,142 @@
+{
+  "installer_sha256": "657e08b0004d3cc1f778522df745f8430e1a201c170a32636268829707cbfe1f",
+  "bundle_sha256": "abd243caf6383c70badf78859a28956bfed230cb332eb4c4f9b249327f6adec6",
+  "runs": [
+    "wal0b29a5993e",
+    "walfc979a2e71"
+  ],
+  "checks": {
+    "rocky8/offline": {
+      "result": "PASS",
+      "image": "rockylinux/rockylinux:8",
+      "image_id": "sha256:f5529992e67440c1a4ae7788244d4381c6909159a88eacd95b7523ae47ced82e",
+      "os": "rocky 8.10"
+    },
+    "rocky9/offline": {
+      "result": "PASS",
+      "image": "rockylinux/rockylinux:9",
+      "image_id": "sha256:7b2eba7b6bf1c5c93f343c5f03a582e4e32ffd7c19187010c6aa2a848bce295a",
+      "os": "rocky 9.9"
+    },
+    "rocky8/e2e": {
+      "result": "PASS",
+      "image": "rockylinux/rockylinux:8",
+      "image_id": "sha256:f5529992e67440c1a4ae7788244d4381c6909159a88eacd95b7523ae47ced82e",
+      "os": "rocky 8.10"
+    },
+    "rocky9/e2e": {
+      "result": "PASS",
+      "image": "rockylinux/rockylinux:9",
+      "image_id": "sha256:7b2eba7b6bf1c5c93f343c5f03a582e4e32ffd7c19187010c6aa2a848bce295a",
+      "os": "rocky 9.9"
+    },
+    "alma8/offline": {
+      "result": "PASS",
+      "image": "almalinux:8",
+      "image_id": "sha256:974135fa35c47f8406ae9f81e8479fe0c372bdd64244a48770848466ceb694ce",
+      "os": "almalinux 8.10"
+    },
+    "alma9/offline": {
+      "result": "PASS",
+      "image": "almalinux:9",
+      "image_id": "sha256:1a53e1f464e0c45e33fa151792506425d07daed052ede38b106a3926f1a73019",
+      "os": "almalinux 9.9"
+    },
+    "alma10/offline": {
+      "result": "PASS",
+      "image": "almalinux:10",
+      "image_id": "sha256:c2c2bc66b35d7c160d5f36a2fdb101a14f1ef826fe484bc71ad2a913ce8fdc03",
+      "os": "almalinux 10.3"
+    },
+    "rocky10/offline": {
+      "result": "PASS",
+      "image": "rockylinux/rockylinux:10",
+      "image_id": "sha256:aec7b43ad559a9374e65e18a201a3e837a77073e4cdc514b086b3cc717488e80",
+      "os": "rocky 10.3"
+    },
+    "ol7/offline": {
+      "result": "PASS",
+      "image": "oraclelinux:7",
+      "image_id": "sha256:7bd67d839b5296423b49806513e985d1440c1666732bdab49d8fe4f2eaa8882e",
+      "os": "ol 7.9"
+    },
+    "ol8/offline": {
+      "result": "PASS",
+      "image": "oraclelinux:8",
+      "image_id": "sha256:bed0eaa99350e03039ef34c0934a41e64897c47fb10d829ae3bcdd0fcfc29c34",
+      "os": "ol 8.10"
+    },
+    "ol9/offline": {
+      "result": "PASS",
+      "image": "oraclelinux:9",
+      "image_id": "sha256:ea46b7a17f6f8497a1fd6fc02c5d08be189dbc0df8f91a2ab85946504ad8a735",
+      "os": "ol 9.9"
+    },
+    "ol10/offline": {
+      "result": "PASS",
+      "image": "oraclelinux:10",
+      "image_id": "sha256:59cd83d4bad80d1fd11fd787c9827a2e5c0accfe5de240fd41d75d3efd6d3f3c",
+      "os": "ol 10.3"
+    },
+    "centos7/offline": {
+      "result": "PASS",
+      "image": "centos:7",
+      "image_id": "sha256:dead07b4d8ed7e29e98de0f4504d87e8880d4347859d839686a31da35a3b532f",
+      "os": "centos 7"
+    },
+    "alma8/e2e": {
+      "result": "PASS",
+      "image": "almalinux:8",
+      "image_id": "sha256:974135fa35c47f8406ae9f81e8479fe0c372bdd64244a48770848466ceb694ce",
+      "os": "almalinux 8.10"
+    },
+    "alma9/e2e": {
+      "result": "PASS",
+      "image": "almalinux:9",
+      "image_id": "sha256:1a53e1f464e0c45e33fa151792506425d07daed052ede38b106a3926f1a73019",
+      "os": "almalinux 9.9"
+    },
+    "alma10/e2e": {
+      "result": "PASS",
+      "image": "almalinux:10",
+      "image_id": "sha256:c2c2bc66b35d7c160d5f36a2fdb101a14f1ef826fe484bc71ad2a913ce8fdc03",
+      "os": "almalinux 10.3"
+    },
+    "rocky10/e2e": {
+      "result": "PASS",
+      "image": "rockylinux/rockylinux:10",
+      "image_id": "sha256:aec7b43ad559a9374e65e18a201a3e837a77073e4cdc514b086b3cc717488e80",
+      "os": "rocky 10.3"
+    },
+    "ol7/e2e": {
+      "result": "PASS",
+      "image": "oraclelinux:7",
+      "image_id": "sha256:7bd67d839b5296423b49806513e985d1440c1666732bdab49d8fe4f2eaa8882e",
+      "os": "ol 7.9"
+    },
+    "ol8/e2e": {
+      "result": "PASS",
+      "image": "oraclelinux:8",
+      "image_id": "sha256:bed0eaa99350e03039ef34c0934a41e64897c47fb10d829ae3bcdd0fcfc29c34",
+      "os": "ol 8.10"
+    },
+    "ol9/e2e": {
+      "result": "PASS",
+      "image": "oraclelinux:9",
+      "image_id": "sha256:ea46b7a17f6f8497a1fd6fc02c5d08be189dbc0df8f91a2ab85946504ad8a735",
+      "os": "ol 9.9"
+    },
+    "ol10/e2e": {
+      "result": "PASS",
+      "image": "oraclelinux:10",
+      "image_id": "sha256:59cd83d4bad80d1fd11fd787c9827a2e5c0accfe5de240fd41d75d3efd6d3f3c",
+      "os": "ol 10.3"
+    },
+    "centos7/e2e": {
+      "result": "PASS",
+      "image": "centos:7",
+      "image_id": "sha256:dead07b4d8ed7e29e98de0f4504d87e8880d4347859d839686a31da35a3b532f",
+      "os": "centos 7"
+    }
+  }
+}

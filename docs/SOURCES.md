@@ -4,6 +4,8 @@
 
 The [kit](../source/kit/) contains the installer template, builder, package lock and test harness for this release. See the [packaging decisions](ARCHITECTURE.md), [input hashes](../source/build/INPUT-SHA256SUMS), [license](../source/LICENSE.wazuh) and [third-party notices](../THIRD-PARTY-NOTICES.md).
 
+hybrid.3 distributes the expanded installer and checksums. The bundle, individual packages and source archive parts are available in hybrid.2.
+
 ## Rebuild the two-file kit
 
 Download the eight distinct package files linked in the [platform table](../README.md). Keep their original filenames in one directory. With Python 3.9+ in a checkout of this release, use the builder and check both output digests.

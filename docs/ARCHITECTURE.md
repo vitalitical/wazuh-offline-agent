@@ -44,9 +44,9 @@ We extracted the distro-specific procps-ng executable and library, added license
 
 | Target | Input | Private runtime |
 |---|---|---|
-| RHEL 7 | Upstream RPM | Uses the host tools |
-| RHEL 8 | EL8 RPM | procps-ng 3.3.15-14.el8, libprocps.so.7 |
-| RHEL 9 and 10 | EL9 RPM | procps-ng 3.3.17-15.el9, libprocps.so.8 |
+| RHEL / Oracle Linux / CentOS 7 | Upstream RPM | Uses the host tools |
+| RHEL / AlmaLinux / Rocky Linux / Oracle Linux 8 | EL8 RPM | procps-ng 3.3.15-14.el8, libprocps.so.7 |
+| RHEL / AlmaLinux / Rocky Linux / Oracle Linux 9 and 10 | EL9 RPM | procps-ng 3.3.17-15.el9, libprocps.so.8 |
 
 The [RPM plugins](../source/rpm-plugins/) preserve upstream requirements and declare glibc floors of 2.28 and 2.34 for EL8 and EL9 respectively, plus systemd-libs, elfutils-libelf, zlib and /usr/bin/env. UBI 10.3 passed with the EL9 package. There is no distinct EL10 binary here. Private components require their own security updates when their distribution packages change.
 

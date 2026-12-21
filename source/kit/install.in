@@ -9,6 +9,17 @@ choose(){
     rhel:7|rhel:7.*) target=e7 ;;
     rhel:8|rhel:8.*) target=e8 ;;
     rhel:9|rhel:9.*|rhel:10|rhel:10.*) target=e9 ;;
+    almalinux:8|almalinux:8.*) target=e8 ;;
+    almalinux:9|almalinux:9.*) target=e9 ;;
+    almalinux:10|almalinux:10.*) target=e9 ;;
+    rocky:8|rocky:8.*) target=e8 ;;
+    rocky:9|rocky:9.*) target=e9 ;;
+    rocky:10|rocky:10.*) target=e9 ;;
+    ol:7|ol:7.*) target=e7 ;;
+    ol:8|ol:8.*) target=e8 ;;
+    ol:9|ol:9.*) target=e9 ;;
+    ol:10|ol:10.*) target=e9 ;;
+    centos:7|centos:7.*) target=e7 ;;
     *) fail "Unsupported OS $os $ver" ;;
   esac
   case "$target" in

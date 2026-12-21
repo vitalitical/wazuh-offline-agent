@@ -1,5 +1,9 @@
 # Roadmap
 
+## Delivered in hybrid.3
+
+- Added the eleven validated AlmaLinux, Rocky Linux, Oracle Linux and CentOS targets to automatic package selection.
+
 ## Delivered in hybrid.2
 
 - [x] Offline two-file deployment for Ubuntu 16.04 through 24.04 LTS and RHEL 7–10 IDs on x86_64
